@@ -275,4 +275,14 @@ describe('Textarea', () => {
       cy.get('.custom-description').should('have.text', 'Custom help')
     })
   })
+  it('follows the direction of the text unless the app sets dir', () => {
+    cy.mount(() =>
+      h('div', { dir: 'rtl' }, [
+        h(Textarea, { modelValue: 'Hello, world!', id: 'auto' }),
+        h(Textarea, { modelValue: 'Hello, world!', id: 'fixed', dir: 'rtl' }),
+      ]),
+    )
+    cy.get('#auto').should('have.css', 'unicode-bidi', 'plaintext')
+    cy.get('#fixed').should('not.have.css', 'unicode-bidi', 'plaintext')
+  })
 })

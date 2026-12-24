@@ -256,6 +256,11 @@ const inputClasses = computed(() => {
       ? withInvalidBorder(variantClasses, hasError.value)
       : variantClasses,
     textColor.value,
+    // The text follows its own direction, not the page's, unless the app sets
+    // `dir`. `dir="auto"` would also flip the logical padding, so the text
+    // would run under the prefix, and an empty input would lose the page's
+    // direction.
+    '[&:not([dir])]:[unicode-bidi:plaintext]',
     'leading-tighter transition-colors w-full dark:[color-scheme:dark]',
   ]
 })

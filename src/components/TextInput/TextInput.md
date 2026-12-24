@@ -56,6 +56,12 @@ and listener goes on the `<input>`, including `name`, `autocomplete`, `aria-*`
 and `@blur`. The `<input>` has `autocomplete="off"` unless you pass your own
 `autocomplete`.
 
+### Text direction
+
+The text follows the direction of its first letter, not of the page. English
+text, an email or a phone number reads left to right in a right-to-left form,
+and an empty field keeps the page's direction. Pass `dir` to fix the direction.
+
 ### Numbers come back as strings
 
 `modelValue` accepts `string | number`, and the component always emits a

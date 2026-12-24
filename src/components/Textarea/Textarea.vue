@@ -176,6 +176,8 @@ const inputClasses = computed(() => {
       ? withInvalidBorder(variantClasses, hasError.value)
       : variantClasses,
     props.disabled ? 'text-ink-gray-5' : 'text-ink-gray-8',
+    // Each paragraph follows its own direction; see TextInput.vue.
+    '[&:not([dir])]:[unicode-bidi:plaintext]',
     'transition-colors w-full block',
   ]
 })

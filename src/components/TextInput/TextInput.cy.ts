@@ -451,4 +451,28 @@ describe('Textinput', () => {
         })
     })
   })
+  describe('text direction', () => {
+    const mountRtl = (props = {}, slots = {}) =>
+      cy.mount(() => h('div', { dir: 'rtl' }, h(TextInput, props, slots)))
+
+    it('follows the direction of the text, not of the page', () => {
+      mountRtl({ modelValue: 'Hello, world!' })
+      cy.get('input').should('have.css', 'unicode-bidi', 'plaintext')
+    })
+
+    it('keeps the prefix padding on the side of the prefix', () => {
+      mountRtl({ modelValue: 'Hello' }, { prefix: () => '@' })
+      cy.get('input')
+        .should('have.css', 'direction', 'rtl')
+        .and('have.css', 'padding-right', '32px')
+        .and('have.css', 'padding-left', '8px')
+    })
+
+    it('lets a dir from the app win', () => {
+      mountRtl({ modelValue: 'Hello', dir: 'ltr' })
+      cy.get('input')
+        .should('have.css', 'direction', 'ltr')
+        .and('not.have.css', 'unicode-bidi', 'plaintext')
+    })
+  })
 })
